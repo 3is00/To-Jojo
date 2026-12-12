@@ -192,8 +192,17 @@ button{letter-spacing:1px;border:1px solid #fff;box-shadow:0 0 0 1px #c99a56,0 1
 .card li::after{font-size:1.1rem;opacity:.7}
 #names div{opacity:.55}
 body.dark .glass,body.dark .card{border-color:rgba(255,196,217,.5);box-shadow:0 0 0 1px rgba(232,183,106,.6),0 0 60px -10px rgba(255,90,160,.45),inset 0 0 36px rgba(255,130,185,.16)}
+#song{width:min(340px,calc(100% - 32px));margin:0 auto;padding:12px 12px 14px;text-align:center;border-radius:28px;position:relative;
+ background:linear-gradient(160deg,#fff,#ffe0ec);border:1px solid #fff;box-shadow:0 0 0 1px rgba(201,154,86,.6),0 22px 44px -18px rgba(130,40,85,.45)}
+#song p{font:400 1.9rem 'Great Vibes',cursive;color:#bd2e69;margin-bottom:6px}
+#song .frame16{height:200px;border-radius:18px;overflow:hidden;background:#3a1030}
+#song iframe{width:100%;height:100%;border:0;display:block}
+#song a{display:none;margin-top:8px;color:#bd2e69;font-weight:700}
+.under{padding:0 0 100px}
 #music{position:fixed;z-index:25;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0;border-radius:50%;animation:none;font-size:1.5rem}
 #music.playing{animation:beat 1.8s ease-in-out infinite}
+body.dark #song{background:linear-gradient(160deg,#4a1537,#2a0c24)}
+body.dark #song p,body.dark #song a{color:#ffc4d9}
 .photo figure{margin:0;padding:10px 10px 4px;background:#fff;border-radius:22px;border:1px solid rgba(201,154,86,.7);box-shadow:0 18px 34px -14px rgba(130,40,85,.5);transform:rotate(-1.5deg)}
 .photo img{display:block;width:100%;height:auto;border-radius:15px}
 .photo figcaption{font:400 2.1rem 'Great Vibes',cursive;color:#bd2e69;padding:8px 0 6px}
@@ -320,7 +329,10 @@ body.dark .photo figure{background:#3a1030}body.dark .photo figcaption{color:#ff
   </div>
  </section>
 </main>
-<audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+<div class="under">
+ <div id="song"><p>Our song &#9835;</p><div class="frame16"><div id="yt"></div></div>
+  <a href="https://youtu.be/nZscnUakuJw" target="_blank" rel="noopener">Play it on YouTube</a></div>
+</div>
 <button id="music" aria-label="Play or pause the song">&#9835;</button>
 <script>
 // 23 October 2026, 7:00 AM, Cairo (summer time, UTC+3)
@@ -407,13 +419,25 @@ function setMode(dark){
 let saved; try { saved = localStorage.getItem('mode'); } catch {}
 setMode(saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
 $('mode').onclick = () => { const d = !document.body.classList.contains('dark'); setMode(d); try { localStorage.setItem('mode', d ? 'dark' : 'light'); } catch {} };
-const bgm = $('bgm');
-function playSong(){ bgm.play().catch(() => {}); }
-bgm.onplay = () => $('music').classList.add('playing');
-bgm.onpause = () => $('music').classList.remove('playing');
+let player, ready = false, wanted = false;
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('yt', {
+    videoId: 'nZscnUakuJw',
+    playerVars: {loop: 1, playlist: 'nZscnUakuJw', playsinline: 1, rel: 0},
+    events: {
+      onReady: () => { ready = true; if (wanted) player.playVideo(); },
+      onStateChange: e => { $('music').classList.toggle('playing', e.data === 1); if (e.data === 0) player.playVideo(); },
+      onError: () => { document.querySelector('#song a').style.display = 'inline-block'; }
+    }
+  });
+};
+const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(api);
+function playSong(){ wanted = true; if (ready) player.playVideo(); }
 gift.addEventListener('click', playSong);
 $('go').addEventListener('click', playSong);
-$('music').onclick = () => bgm.paused ? playSong() : bgm.pause();
+$('music').onclick = () => {
+  if (ready && player.getPlayerState() === 1) { wanted = false; player.pauseVideo(); } else playSong();
+};
 const who = ['Jojo','Jana','Janjoon','Joja'];
 for (let r = 0; r < 9; r++) {
   const row = document.createElement('div');
