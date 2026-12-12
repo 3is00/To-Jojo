@@ -247,6 +247,28 @@ h1{font-size:clamp(3rem,12.5vw,4.8rem);line-height:1.15}
 #p1.on .ch{animation-play-state:running}
 @keyframes ink{to{opacity:1}}
 #names div{opacity:.38}
+/* premium glass and one colour system (all decorations kept) */
+:root{--plum:#7c1f4b;--rose:#d6457f;--gold:#c9a063}
+body::before{background:radial-gradient(60% 40% at 12% 8%,#ffc2da,transparent 70%),radial-gradient(55% 45% at 92% 30%,#e9c7f2,transparent 70%),radial-gradient(70% 50% at 20% 85%,#ffd2c4,transparent 70%),radial-gradient(60% 40% at 90% 95%,#f49ac1,transparent 70%),linear-gradient(170deg,#fff1f6,#fbd3e2 55%,#f5bdd3)}
+#names div{opacity:.3}
+.glass,.card{border:0;background:linear-gradient(135deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.42) 42%,rgba(255,255,255,.3) 60%,rgba(255,255,255,.62) 100%);
+ box-shadow:0 40px 70px -30px rgba(124,31,75,.45),0 10px 30px -18px rgba(124,31,75,.3),inset 0 1px 1px #fff,inset 0 -14px 34px rgba(255,255,255,.35)}
+.glass::before,.card::before{content:"";position:absolute;inset:0;border:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+ background:linear-gradient(145deg,#fff 0%,rgba(255,255,255,.25) 30%,rgba(201,160,99,.75) 55%,rgba(255,255,255,.3) 75%,#fff 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+h1,.card h2,.ask{background:linear-gradient(100deg,var(--plum),var(--rose) 55%,var(--plum));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.msg,.quote{color:var(--plum);text-shadow:none}
+button{background:linear-gradient(180deg,#e8689b,#b72f68);border:1px solid rgba(255,255,255,.75);box-shadow:0 16px 30px -14px rgba(124,31,75,.7),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 8px rgba(90,15,50,.3)}
+#back,#mode,#music,#tapsong{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.7));color:var(--plum);box-shadow:0 10px 24px -12px rgba(124,31,75,.55),inset 0 1px 0 #fff;border:1px solid rgba(201,160,99,.55)}
+#no{background:#fff;color:var(--plum)}
+.box,.date,.inf,.card li{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.5));border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 24px -14px rgba(124,31,75,.45),0 0 0 1px rgba(201,160,99,.3),inset 0 1px 0 #fff}
+.box{border-radius:18px}.num{color:var(--plum)}
+body.dark::before{background:radial-gradient(60% 40% at 12% 8%,#6b1c4b,transparent 70%),radial-gradient(55% 45% at 92% 30%,#3b1a55,transparent 70%),radial-gradient(70% 50% at 30% 92%,#57142f,transparent 70%),linear-gradient(170deg,#220a1c,#10040d)}
+body.dark .glass,body.dark .card{background:linear-gradient(135deg,rgba(255,190,220,.17),rgba(60,16,44,.62) 45%,rgba(70,20,52,.55) 65%,rgba(255,150,200,.14));box-shadow:0 40px 70px -28px #000,0 0 50px -16px rgba(255,90,160,.45),inset 0 1px 1px rgba(255,255,255,.25)}
+body.dark h1,body.dark .card h2,body.dark .ask{background-image:linear-gradient(100deg,#ffb3d1,#fff3f8 55%,#f2cc8f)}
+body.dark .msg,body.dark .quote,body.dark .num{color:#ffdbe9}
+body.dark .box,body.dark .date,body.dark .inf,body.dark .card li{background:rgba(255,255,255,.08);border-color:rgba(255,196,217,.18)}
+body.dark #back,body.dark #mode,body.dark #music,body.dark #tapsong{background:rgba(70,22,52,.92);color:#ffd9e8}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#fall,.bokeh{display:none}.ch{opacity:1!important}}
 </style>
 </head>
