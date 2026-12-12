@@ -271,7 +271,15 @@ body.dark .box,body.dark .date,body.dark .inf,body.dark .card li{background:rgba
 body.dark #back,body.dark #mode,body.dark #music,body.dark #tapsong{background:rgba(70,22,52,.92);color:#ffd9e8}
 .page .glass{padding-top:112px}
 .card>.bow{width:112px;height:96px;top:-46px;margin-left:-56px}.card{padding-top:58px;margin-top:64px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}#fall,.bokeh{display:none}.ch{opacity:1!important}}
+/* shimmering headings, falling petals, unfolding cards */
+h1,.card h2,.ask{background-image:linear-gradient(100deg,#7c1f4b 0%,#d6457f 25%,#c9a063 45%,#f5dfae 50%,#c9a063 55%,#d6457f 75%,#7c1f4b 100%)!important;background-size:250% 100%!important;animation:sheen 7s linear infinite}
+.page.on h1{animation:rise 1.4s .25s both,sheen 7s linear infinite!important}
+@keyframes sheen{from{background-position:100% 0}to{background-position:-150% 0}}
+.petal{position:fixed;top:-30px;pointer-events:none;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffe3ee,#f283ad);box-shadow:0 2px 6px rgba(124,31,75,.2);animation:petal linear infinite;will-change:transform;z-index:3;opacity:.8}
+@keyframes petal{to{transform:translate(90px,115vh) rotate(520deg) rotateY(360deg)}}
+.card.reveal{transform:perspective(900px) translateY(60px) rotateX(22deg) scale(.94);transform-origin:50% 0}
+.card.reveal.show{transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#fall,.bokeh,.petal{display:none}.ch{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -589,6 +597,12 @@ for (let i = 0; i < 10; i++) {
 }
 const bar = document.createElement('div'); bar.id = 'progress'; document.body.appendChild(bar);
 addEventListener('scroll', () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; }, {passive: true});
+for (let i = 0; i < 9; i++) {
+  const l = document.createElement('span'); l.className = 'petal';
+  const w = 10 + Math.random() * 12, secs = 9 + Math.random() * 10;
+  l.style.cssText = `width:${w}px;height:${w}px;left:${Math.random()*95}%;animation-duration:${secs}s;animation-delay:${-Math.random()*secs}s`;
+  document.body.appendChild(l);
+}
 const who = ['Jojo','Jana','Janjoon','Joja'];
 for (let r = 0; r < 9; r++) {
   const row = document.createElement('div');
