@@ -207,6 +207,8 @@ body.dark #song p,body.dark #song a{color:#ffc4d9}
 .photo img{display:block;width:100%;height:auto;border-radius:15px}
 .photo figcaption{font:400 2.1rem 'Great Vibes',cursive;color:#bd2e69;padding:8px 0 6px}
 body.dark .photo figure{background:#3a1030}body.dark .photo figcaption{color:#ffc4d9}
+#tapsong{position:fixed;z-index:25;right:72px;bottom:calc(18px + env(safe-area-inset-bottom));padding:10px 18px;font-size:1rem;animation:none;display:none}
+#tapsong.on{display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#fall{display:none}}
 </style>
 </head>
@@ -333,6 +335,7 @@ body.dark .photo figure{background:#3a1030}body.dark .photo figcaption{color:#ff
  <div id="song"><p>Our song &#9835;</p><div class="frame16"><div id="yt"></div></div>
   <a href="https://youtu.be/nZscnUakuJw" target="_blank" rel="noopener">Play it on YouTube</a></div>
 </div>
+<button id="tapsong">Tap to play our song</button>
 <button id="music" aria-label="Play or pause the song">&#9835;</button>
 <script>
 // 23 October 2026, 7:00 AM, Cairo (summer time, UTC+3)
@@ -438,6 +441,15 @@ $('go').addEventListener('click', playSong);
 $('music').onclick = () => {
   if (ready && player.getPlayerState() === 1) { wanted = false; player.pauseVideo(); } else playSong();
 };
+// if the phone blocks autoplay, lead her to the video to press play
+const tapsong = $('tapsong'), playing = () => ready && player.getPlayerState() === 1;
+function checkSong(){ setTimeout(() => tapsong.classList.toggle('on', wanted && !playing()), 3000); }
+gift.addEventListener('click', checkSong);
+$('music').addEventListener('click', checkSong);
+tapsong.onclick = () => { playSong(); $('song').scrollIntoView({behavior:'smooth', block:'center'}); };
+setInterval(() => { if (playing()) tapsong.classList.remove('on'); }, 1000);
+// retry on the next taps until it starts
+addEventListener('click', e => { if (wanted && !playing() && !e.target.closest('#music')) playSong(); });
 const who = ['Jojo','Jana','Janjoon','Joja'];
 for (let r = 0; r < 9; r++) {
   const row = document.createElement('div');
