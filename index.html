@@ -234,6 +234,9 @@ body.dark #garland::before{background:radial-gradient(circle at 50% 0,#4a1537 0 
 .glass>.top,.card>.bow{filter:drop-shadow(0 0 14px rgba(255,255,255,.95)) drop-shadow(0 12px 12px rgba(130,40,85,.3))}
 h1{font-size:clamp(3.4rem,15vw,5.2rem);line-height:1.15}
 .glass::after{display:block;content:"";position:absolute;left:12%;right:12%;top:0;height:2px;background:linear-gradient(90deg,transparent,#e8b76a,#fff,#e8b76a,transparent);animation:none;border-radius:0;inset:-1px 12% auto 12%}
+.photo figure,body.dark .photo figure{padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}
+.photo img{border:0;border-radius:24px}
+.photo figure::before,.photo figure::after{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#fall{display:none}}
 </style>
 </head>
