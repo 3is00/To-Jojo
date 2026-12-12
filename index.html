@@ -232,14 +232,23 @@ body.dark #garland::before{background:radial-gradient(circle at 50% 0,#4a1537 0 
 .photo figure::before{left:22px}.photo figure::after{right:22px}
 .photo figcaption{font-size:2.3rem;padding:12px 0 6px}
 .glass>.top,.card>.bow{filter:drop-shadow(0 0 14px rgba(255,255,255,.95)) drop-shadow(0 12px 12px rgba(130,40,85,.3))}
-h1{font-size:clamp(3.4rem,15vw,5.2rem);line-height:1.15}
+h1{font-size:clamp(3rem,12.5vw,4.8rem);line-height:1.15}
 .glass::after{display:block;content:"";position:absolute;left:12%;right:12%;top:0;height:2px;background:linear-gradient(90deg,transparent,#e8b76a,#fff,#e8b76a,transparent);animation:none;border-radius:0;inset:-1px 12% auto 12%}
 .photo figure,body.dark .photo figure{padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}
 .photo img{border:0;border-radius:24px}
 .photo figure::before,.photo figure::after{display:none}
 .heart{display:block;width:100%;height:250px;margin:44px 0 -8px}
 #love .heart{margin:0 0 6px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}#fall{display:none}}
+/* bokeh, balloons, handwritten message */
+#progress{position:fixed;z-index:26;left:0;bottom:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#e8b76a,#e2558c)}
+.bokeh{position:fixed;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,.25) 45%,transparent 70%);animation:rise-up linear infinite;will-change:transform}
+.balloon{position:fixed;top:100%;width:52px;pointer-events:none;z-index:4;animation:rise-up 7s ease-in forwards;will-change:transform}
+@keyframes rise-up{to{transform:translate(20px,-130vh)}}
+.ch{opacity:0;animation:ink .5s forwards paused}
+#p1.on .ch{animation-play-state:running}
+@keyframes ink{to{opacity:1}}
+#names div{opacity:.38}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#fall,.bokeh,.balloon{display:none}.ch{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -535,6 +544,30 @@ document.querySelectorAll('canvas.heart').forEach(cv => {
     else if (!vis) { on = false; cancelAnimationFrame(raf); }
   }).observe(cv);
 });
+// first message appears letter by letter
+const first = document.querySelector('#p1 .msg'); let n = 0;
+first.setAttribute('aria-label', first.textContent);
+first.innerHTML = first.textContent.split(' ').map(word =>
+  `<span aria-hidden="true" style="display:inline-block">${[...word].map(c => `<span class="ch" style="animation-delay:${(.9 + n++ * .045).toFixed(2)}s">${c}</span>`).join('')}</span>`).join(' ');
+for (let i = 0; i < 10; i++) {
+  const b = document.createElement('span'); b.className = 'bokeh';
+  const size = 30 + Math.random() * 70, secs = 14 + Math.random() * 16;
+  b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*95}%;top:100%;animation-duration:${secs}s;animation-delay:${-Math.random()*secs}s`;
+  document.body.appendChild(b);
+}
+function balloons(){
+  for (let i = 0; i < 9; i++) {
+    const c = ['#f58ab4','#ff5d9b','#ffb3cf','#e8b76a'][i % 4];
+    const b = document.createElement('div'); b.className = 'balloon';
+    b.innerHTML = `<svg viewBox="0 0 60 110" width="100%"><path d="M30 68C-8 42 4 6 20 8Q28 9 30 18Q32 9 40 8C56 6 68 42 30 68Z" fill="${c}"/><ellipse cx="18" cy="24" rx="5" ry="9" fill="#fff" opacity=".6" transform="rotate(30 18 24)"/><path d="M30 68q-8 14 0 24t-2 18" fill="none" stroke="#c99a56"/></svg>`;
+    b.style.left = (i * 11 + Math.random() * 6) + '%'; b.style.animationDelay = Math.random() * 1.8 + 's';
+    document.body.appendChild(b); setTimeout(() => b.remove(), 9500);
+  }
+}
+$('go').addEventListener('click', balloons);
+$('yes').addEventListener('click', balloons);
+const bar = document.createElement('div'); bar.id = 'progress'; document.body.appendChild(bar);
+addEventListener('scroll', () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; }, {passive: true});
 const who = ['Jojo','Jana','Janjoon','Joja'];
 for (let r = 0; r < 9; r++) {
   const row = document.createElement('div');
