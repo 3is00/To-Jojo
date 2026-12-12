@@ -429,7 +429,7 @@ window.onYouTubeIframeAPIReady = () => {
     playerVars: {loop: 1, playlist: 'nZscnUakuJw', playsinline: 1, rel: 0},
     events: {
       onReady: () => { ready = true; if (wanted) player.playVideo(); },
-      onStateChange: e => { $('music').classList.toggle('playing', e.data === 1); if (e.data === 0) player.playVideo(); },
+      onStateChange: e => { $('music').classList.toggle('playing', e.data === 1); if (e.data === 0) player.playVideo(); if (e.data === 2) wanted = false; },
       onError: () => { document.querySelector('#song a').style.display = 'inline-block'; }
     }
   });
