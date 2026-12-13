@@ -294,6 +294,29 @@ h1,.card h2,.ask{animation:none!important}
 #zoom{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:16px;background:rgba(40,8,26,.92);cursor:zoom-out}
 #zoom.on{display:grid}
 #zoom img{max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:18px}
+/* polaroid memories */
+.gallery{column-gap:14px;margin:0 -10px;padding-top:14px}
+.gallery button{overflow:visible;position:relative;margin:0 0 22px;padding:7px 7px 28px;background:#fff;border-radius:6px;box-shadow:0 14px 24px -12px rgba(90,20,55,.55),0 2px 6px rgba(90,20,55,.15);transform:rotate(-2.5deg)}
+.gallery button:nth-child(even){transform:rotate(2.5deg)}
+.gallery button.wide{transform:rotate(-1.2deg)}
+.gallery button::before{content:"";position:absolute;z-index:1;top:-10px;left:50%;width:58px;height:20px;margin-left:-29px;transform:rotate(-4deg);background:repeating-linear-gradient(45deg,rgba(245,138,180,.75) 0 6px,rgba(255,196,217,.8) 6px 12px)}
+.gallery img{border-radius:3px}
+/* glass bottom bar */
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+#nav{position:fixed;z-index:27;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 20px));display:flex;gap:2px;padding:6px;border-radius:30px;
+ background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,226,238,.78));border:1px solid #fff;box-shadow:0 0 0 1px rgba(201,160,99,.55),0 16px 34px -14px rgba(124,31,75,.55);transition:translate .6s,opacity .6s}
+body:has(#gift:not(.open)) #nav{translate:0 140%;opacity:0}
+#nav button,#nav #mode,#nav #music{position:static;flex:1;min-width:0;width:auto;height:50px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:24px;background:none;box-shadow:none;animation:none;color:#7c1f4b;font-size:1.25rem;line-height:1;letter-spacing:0;text-transform:none}
+#nav button::after{display:none}
+#nav small{font-size:.7rem;font-weight:700}
+#nav button.cur{background:linear-gradient(180deg,#e8689b,#b72f68);color:#fff}
+#nav #music.playing{color:#d6457f;animation:beat 1.8s ease-in-out infinite}
+body.dark #nav{background:linear-gradient(135deg,rgba(84,30,62,.95),rgba(42,11,32,.92));border-color:rgba(255,196,217,.3)}
+body.dark #nav button,body.dark #nav #mode,body.dark #nav #music{background:none;color:#ffd9e8}
+body.dark #nav button.cur{background:linear-gradient(180deg,#e8689b,#b72f68)}
+#back{display:none!important}
+#tapsong,body.dark #tapsong{right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}
+#progress{top:0;bottom:auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#fall,.bokeh,.petal{display:none}.ch{opacity:1!important}}
 </style>
 </head>
@@ -353,7 +376,14 @@ h1,.card h2,.ask{animation:none!important}
  <div><svg viewBox="0 0 200 172"><use href="#bow2"/></svg><br><p>A gift for Jojo &#9825; tap to open</p></div>
 </div>
 <div id="zoom" role="dialog" aria-label="Photo"><img alt=""></div>
-<button id="mode" aria-label="Toggle dark mode">&#127769;</button>
+<nav id="nav" aria-label="Pages">
+ <button type="button" data-to="p1">&#8962;<small>Home</small></button>
+ <button type="button" data-to="p2">&#8734;<small>Us</small></button>
+ <button type="button" data-to="p4">&#10047;<small>Memories</small></button>
+ <button type="button" data-to="p3">&#9825;<small>Question</small></button>
+ <button id="mode" aria-label="Toggle dark mode">&#127769;</button>
+ <button id="music" aria-label="Play or pause the song">&#9835;</button>
+</nav>
 <main>
  <section class="page" id="p1">
   <div class="glass">
@@ -480,7 +510,6 @@ h1,.card h2,.ask{animation:none!important}
   <a href="https://youtu.be/nZscnUakuJw" target="_blank" rel="noopener">Play it on YouTube</a></div>
 </div>
 <button id="tapsong">Tap to play our song</button>
-<button id="music" aria-label="Play or pause the song">&#9835;</button>
 <script>
 // 23 October 2026, 7:00 AM, Cairo (summer time, UTC+3)
 const START = Date.parse('2026-10-23T07:00:00+03:00');
@@ -524,7 +553,7 @@ function flee(e){
   const r = no.getBoundingClientRect(), w = r.width, h = r.height;
   const px = e.clientX || r.left, py = e.clientY || r.top;
   let x, y, n = 0;
-  do { x = 12 + Math.random() * (innerWidth - w - 24); y = 80 + Math.random() * (innerHeight - h - 100); }
+  do { x = 12 + Math.random() * (innerWidth - w - 24); y = 80 + Math.random() * (innerHeight - h - 190); }
   while (Math.hypot(x + w/2 - px, y + h/2 - py) < 160 && ++n < 50);
   if (!no.classList.contains('run')) { no.style.left = r.left + 'px'; no.style.top = r.top + 'px'; no.classList.add('run'); document.body.appendChild(no); void no.offsetWidth; }
   no.style.left = x + 'px'; no.style.top = y + 'px';
@@ -649,6 +678,18 @@ $('album').onclick = () => show('p2','p4');
 document.querySelectorAll('.gallery button').forEach(b => b.onclick = () => { const i = b.querySelector('img'), z = $('zoom'); z.querySelector('img').src = i.src; z.querySelector('img').alt = i.alt; z.classList.add('on'); });
 $('zoom').onclick = () => $('zoom').classList.remove('on');
 addEventListener('keydown', e => { if (e.key === 'Escape') $('zoom').classList.remove('on'); });
+// bottom bar
+let moving = false;
+document.querySelectorAll('#nav [data-to]').forEach(b => b.onclick = () => {
+  const cur = document.querySelector('.page.on:not(.out)'), to = b.dataset.to;
+  if (moving || !cur || cur.id === to) return;
+  moving = true; setTimeout(() => moving = false, 1200);
+  if (to === 'p3') { $('ask').style.display = ''; $('love').classList.remove('on'); }
+  show(cur.id, to);
+});
+const mark = () => { const cur = document.querySelector('.page.on'); if (cur) document.querySelectorAll('#nav [data-to]').forEach(b => b.classList.toggle('cur', b.dataset.to === cur.id)); };
+document.querySelectorAll('.page').forEach(pg => new MutationObserver(mark).observe(pg, {attributeFilter: ['class']}));
+mark();
 const who = ['Jojo','Jana','Janjoon','Joja'];
 for (let r = 0; r < 9; r++) {
   const row = document.createElement('div');
