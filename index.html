@@ -279,6 +279,21 @@ h1,.card h2,.ask{background-image:linear-gradient(100deg,#7c1f4b 0%,#d6457f 25%,
 @keyframes petal{to{transform:translate(90px,115vh) rotate(520deg) rotateY(360deg)}}
 .card.reveal{transform:perspective(900px) translateY(60px) rotateX(22deg) scale(.94);transform-origin:50% 0}
 .card.reveal.show{transform:none}
+/* calmer decorations */
+#garland i{animation:none}
+h1,.card h2,.ask{animation:none!important}
+.page.on h1{animation:rise 1.4s .25s both!important}
+/* memories page */
+#album{display:block;margin:54px auto 0}#album+#next{margin-top:22px}
+#p4 h1{margin-bottom:4px}
+.gallery{columns:2;column-gap:10px;margin:0 -12px}
+.gallery button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;border-radius:18px;background:none;box-shadow:0 12px 22px -14px rgba(124,31,75,.6);animation:none;overflow:hidden;break-inside:avoid}
+.gallery button::after{display:none}
+.gallery button.wide{column-span:all}
+.gallery img{display:block;width:100%;height:auto}
+#zoom{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:16px;background:rgba(40,8,26,.92);cursor:zoom-out}
+#zoom.on{display:grid}
+#zoom img{max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#fall,.bokeh,.petal{display:none}.ch{opacity:1!important}}
 </style>
 </head>
@@ -337,6 +352,7 @@ h1,.card h2,.ask{background-image:linear-gradient(100deg,#7c1f4b 0%,#d6457f 25%,
  <i></i><i></i><em class="v"></em><em class="h"></em>
  <div><svg viewBox="0 0 200 172"><use href="#bow2"/></svg><br><p>A gift for Jojo &#9825; tap to open</p></div>
 </div>
+<div id="zoom" role="dialog" aria-label="Photo"><img alt=""></div>
 <button id="mode" aria-label="Toggle dark mode">&#127769;</button>
 <div id="garland" aria-hidden="true"><i style="height:34px;animation-delay:-0.0s"></i><i style="height:56px;animation-delay:-0.8s"></i><i style="height:26px;animation-delay:-1.6s"></i><i style="height:48px;animation-delay:-2.4s"></i><i style="height:30px;animation-delay:-3.2s"></i></div>
 <main>
@@ -371,6 +387,17 @@ h1,.card h2,.ask{background-image:linear-gradient(100deg,#7c1f4b 0%,#d6457f 25%,
    <div class="hint">Scroll down &#8595;</div>
    <svg class="roses a"><use href="#roses"/></svg><svg class="roses b"><use href="#roses"/></svg>
   <svg class="bow corner l" height="42"><use href="#bow"/></svg><svg class="bow corner r" height="42"><use href="#bow"/></svg>
+  </div>
+  <div class="card reveal">
+   <svg class="bow" viewBox="0 0 200 172"><use href="#bow2"/></svg>
+   <h2 id="bt">Until your birthday</h2>
+   <div class="date">5 &#9825; 5</div>
+   <div class="grid" style="margin-bottom:0">
+    <div class="box"><div class="num" id="bd">0</div><div class="lab">Days</div></div>
+    <div class="box"><div class="num" id="bh">00</div><div class="lab">Hours</div></div>
+    <div class="box"><div class="num" id="bm">00</div><div class="lab">Minutes</div></div>
+    <div class="box"><div class="num" id="bs">00</div><div class="lab">Seconds</div></div>
+   </div>
   </div>
   <canvas class="heart" data-text="Jana" aria-hidden="true"></canvas>
   <div class="card photo reveal">
@@ -409,6 +436,7 @@ h1,.card h2,.ask{background-image:linear-gradient(100deg,#7c1f4b 0%,#d6457f 25%,
   <p class="quote">They say the Mona Lisa is the most beautiful painting in the world, but of course, they have never seen your face.</p>
    <div class="frame">&#9825;</div>
   </div>
+  <button id="album" class="reveal">Our memories &#9825;</button>
   <button id="next" class="reveal">One last question &#9825;</button>
  </section>
 
@@ -429,6 +457,22 @@ h1,.card h2,.ask{background-image:linear-gradient(100deg,#7c1f4b 0%,#d6457f 25%,
    </div>
    <svg class="roses a"><use href="#roses"/></svg><svg class="roses b"><use href="#roses"/></svg>
   <svg class="bow corner l" height="42"><use href="#bow"/></svg><svg class="bow corner r" height="42"><use href="#bow"/></svg>
+  </div>
+ </section>
+ <section class="page" id="p4">
+  <div class="glass">
+   <svg class="bow top" viewBox="0 0 200 172"><use href="#bow2"/></svg>
+   <h1>Our memories</h1>
+   <div class="pearls"></div>
+   <div class="gallery">
+     <button type="button"><img src="photos/1.jpg" width="900" height="1600" loading="lazy" alt="Eissa and Jana, photo 1"></button>
+     <button type="button"><img src="photos/2.jpg" width="900" height="1600" loading="lazy" alt="Eissa and Jana, photo 2"></button>
+     <button type="button"><img src="photos/3.jpg" width="900" height="1600" loading="lazy" alt="Eissa and Jana, photo 3"></button>
+     <button type="button"><img src="photos/4.jpg" width="900" height="1600" loading="lazy" alt="Eissa and Jana, photo 4"></button>
+     <button type="button" class="wide"><img src="photos/5.jpg" width="1100" height="825" loading="lazy" alt="Eissa and Jana, photo 5"></button>
+     <button type="button"><img src="photos/6.jpg" width="1100" height="1467" loading="lazy" alt="Eissa and Jana, photo 6"></button>
+     <button type="button"><img src="photos/7.jpg" width="899" height="1599" loading="lazy" alt="Eissa and Jana, photo 7"></button>
+   </div>
   </div>
  </section>
 </main>
@@ -499,7 +543,7 @@ $('yes').onclick = () => {
     setTimeout(() => h.remove(), 1300);
   }
 };
-$('back').onclick = () => $('p3').classList.contains('on') ? show('p3','p2') : show('p2','p1');
+$('back').onclick = () => { const cur = document.querySelector('.page.on'); if (cur) show(cur.id, cur.id === 'p2' ? 'p1' : 'p2'); };
 addEventListener('click', e => {
   if (!e.clientX) return;
   const h = document.createElement('span'); h.className = 'tap'; h.textContent = '\u2665';
@@ -589,20 +633,23 @@ const first = document.querySelector('#p1 .msg'); let n = 0;
 first.setAttribute('aria-label', first.textContent);
 first.innerHTML = first.textContent.split(' ').map(word =>
   `<span aria-hidden="true" style="display:inline-block">${[...word].map(c => `<span class="ch" style="animation-delay:${(.9 + n++ * .045).toFixed(2)}s">${c}</span>`).join('')}</span>`).join(' ');
-for (let i = 0; i < 10; i++) {
-  const b = document.createElement('span'); b.className = 'bokeh';
-  const size = 30 + Math.random() * 70, secs = 14 + Math.random() * 16;
-  b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*95}%;top:100%;animation-duration:${secs}s;animation-delay:${-Math.random()*secs}s`;
-  document.body.appendChild(b);
-}
 const bar = document.createElement('div'); bar.id = 'progress'; document.body.appendChild(bar);
 addEventListener('scroll', () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; }, {passive: true});
-for (let i = 0; i < 9; i++) {
-  const l = document.createElement('span'); l.className = 'petal';
-  const w = 10 + Math.random() * 12, secs = 9 + Math.random() * 10;
-  l.style.cssText = `width:${w}px;height:${w}px;left:${Math.random()*95}%;animation-duration:${secs}s;animation-delay:${-Math.random()*secs}s`;
-  document.body.appendChild(l);
+// countdown to her birthday (5 May, Cairo time)
+function birthday(){
+  const now = Date.now(); let y = new Date(now).getFullYear();
+  let at = Date.parse(y + '-05-05T00:00:00+03:00');
+  if (now >= at + 86400000) at = Date.parse((y + 1) + '-05-05T00:00:00+03:00');
+  const t = Math.max(0, Math.floor((at - now) / 1000));
+  $('bt').textContent = t ? 'Until your birthday' : 'Happy birthday, Jana!';
+  set('bd', Math.floor(t / 86400)); set('bh', pad(Math.floor(t / 3600) % 24)); set('bm', pad(Math.floor(t / 60) % 60)); set('bs', pad(t % 60));
 }
+birthday(); setInterval(birthday, 500);
+// memories page and full-screen photo
+$('album').onclick = () => show('p2','p4');
+document.querySelectorAll('.gallery button').forEach(b => b.onclick = () => { const i = b.querySelector('img'), z = $('zoom'); z.querySelector('img').src = i.src; z.querySelector('img').alt = i.alt; z.classList.add('on'); });
+$('zoom').onclick = () => $('zoom').classList.remove('on');
+addEventListener('keydown', e => { if (e.key === 'Escape') $('zoom').classList.remove('on'); });
 const who = ['Jojo','Jana','Janjoon','Joja'];
 for (let r = 0; r < 9; r++) {
   const row = document.createElement('div');
@@ -612,18 +659,13 @@ for (let r = 0; r < 9; r++) {
 }
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); seen.unobserve(e.target); } }), {threshold:.08});
 document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
-for (let i = 0; i < 9; i++) {
-  const t = document.createElement('span'); t.className = 'twinkle'; t.textContent = '\u2726';
-  t.style.cssText = `left:${Math.random()*96}%;top:${Math.random()*96}%;font-size:${10 + Math.random()*16}px;animation-delay:${-Math.random()*3}s`;
-  document.body.appendChild(t);
-}
 addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
   document.querySelectorAll('.glass').forEach(g => g.style.transform = `perspective(900px) rotateY(${x*9}deg) rotateX(${-y*9}deg)`);
 });
 const fall = $('fall');
-for (let i = 0; i < 8; i++) {
+for (let i = 0; i < 5; i++) {
   const bow = i % 2 === 0, size = 16 + Math.random() * 26;
   const el = bow ? document.createElementNS('http://www.w3.org/2000/svg','svg') : document.createElement('span');
   if (bow) { el.innerHTML = '<use href="#bow"/>'; el.setAttribute('width', size); el.setAttribute('height', size * .75); }
