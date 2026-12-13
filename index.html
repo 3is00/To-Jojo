@@ -330,6 +330,24 @@ body.dark::before{z-index:-2}
 #sky .moon{position:absolute;top:14px;left:16px;width:52px;filter:drop-shadow(0 0 14px rgba(255,226,160,.9))}
 #sky i{position:absolute;top:8%;left:100%;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:shoot 7s ease-in 2s infinite}
 @keyframes shoot{0%{transform:translate(0,0) rotate(-28deg);opacity:0}2%{opacity:1}14%{transform:translate(-120vw,64vw) rotate(-28deg);opacity:0}100%{opacity:0}}
+/* sealed letters */
+.envs{display:grid;gap:22px}
+button.env,body.dark button.env{display:block;width:100%;padding:0 0 4px;border:0;background:none;box-shadow:none;animation:none;color:inherit;font-size:1rem}
+button.env::after{display:none}
+.env .paper{display:block;position:relative;height:130px;max-width:230px;margin:0 auto 10px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#fff,#ffd3e3);border:1px solid #c9a063;box-shadow:0 16px 28px -14px rgba(124,31,75,.6),inset 0 0 0 5px rgba(255,255,255,.8)}
+.env .flap{position:absolute;inset:0 0 auto 0;height:74px;background:linear-gradient(180deg,#f9a8c6,#ffc9dc);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .seal{position:absolute;left:50%;top:50px;width:46px;height:46px;margin-left:-23px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.3rem;background:radial-gradient(circle at 35% 30%,#e8689b,#8e1f50);box-shadow:0 0 0 3px #e8b76a,0 5px 10px rgba(80,10,45,.4)}
+.env b{display:block;font-size:1.4rem}.env small{display:block;opacity:.75;font-size:1rem}.env em{display:block;margin-top:4px;font-weight:700}
+.env.open .paper{animation:beat 1.8s ease-in-out infinite}
+.env.no .paper{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-9px) rotate(-2deg)}40%,80%{transform:translateX(9px) rotate(2deg)}}
+#letter{position:fixed;inset:0;z-index:45;display:none;overflow:auto;padding:90px 18px 30px;background:rgba(60,10,38,.72)}
+#letter.on{display:flex}
+#letter .sheet{position:relative;width:100%;max-width:460px;margin:auto;padding:86px 26px 34px;text-align:center;border-radius:24px;color:#7c1f4b;background:linear-gradient(160deg,#fffaf7,#ffe6ef);box-shadow:0 0 0 7px #fff,0 0 0 9px #c9a063,0 30px 60px rgba(30,0,18,.5);animation:rise .9s cubic-bezier(.22,1,.36,1) backwards}
+#letter .lbow{position:absolute;width:180px;height:155px;top:-76px;left:50%;margin-left:-90px}
+#letter h3{font:400 2.6rem 'Great Vibes',cursive;color:#b72f68}
+#letter p{font-style:italic;font-size:1.45rem;line-height:1.75;margin-bottom:20px}
+#letter .sign{display:block;font:400 1.7rem 'Great Vibes',cursive;margin-bottom:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#fall,.bokeh,.petal{display:none}.ch{opacity:1!important}}
 </style>
 </head>
@@ -389,6 +407,14 @@ body.dark::before{z-index:-2}
  <div><svg viewBox="0 0 200 172"><use href="#bow2"/></svg><br><p>A gift for Jojo &#9825; tap to open</p></div>
 </div>
 <div id="zoom" role="dialog" aria-label="Photo"><img alt=""></div>
+<div id="letter" role="dialog" aria-label="Letter">
+ <div class="sheet">
+  <svg class="lbow" viewBox="0 0 200 172"><use href="#bow2"/></svg>
+  <svg class="roses a"><use href="#roses"/></svg><svg class="roses b"><use href="#roses"/></svg>
+  <h3></h3><div class="pearls"></div><p></p><span class="sign">With all my love, Eissa &#9825;</span>
+  <button type="button" id="shut">Close</button>
+ </div>
+</div>
 <nav id="nav" aria-label="Pages">
  <button type="button" data-to="p1">&#8962;<small>Home</small></button>
  <button type="button" data-to="p2">&#8734;<small>Us</small></button>
@@ -440,6 +466,22 @@ body.dark::before{z-index:-2}
     <div class="box"><div class="num" id="bh">00</div><div class="lab">Hours</div></div>
     <div class="box"><div class="num" id="bm">00</div><div class="lab">Minutes</div></div>
     <div class="box"><div class="num" id="bs">00</div><div class="lab">Seconds</div></div>
+   </div>
+  </div>
+  <div class="card reveal">
+   <svg class="bow" viewBox="0 0 200 172"><use href="#bow2"/></svg>
+   <h2>Two sealed letters</h2>
+   <div class="pearls" style="margin-top:-12px"></div>
+   <svg class="roses a"><use href="#roses"/></svg><svg class="roses b"><use href="#roses"/></svg>
+   <div class="envs">
+    <button type="button" class="env" id="env-ny">
+     <span class="paper"><span class="flap"></span><span class="seal">&#9829;</span></span>
+     <b>New Year</b><small>1 January</small><em></em>
+    </button>
+    <button type="button" class="env" id="env-bd">
+     <span class="paper"><span class="flap"></span><span class="seal">&#9829;</span></span>
+     <b>Your birthday</b><small>5 May</small><em></em>
+    </button>
    </div>
   </div>
   <canvas class="heart" data-text="Jana" aria-hidden="true"></canvas>
@@ -704,6 +746,32 @@ document.querySelectorAll('#nav [data-to]').forEach(b => b.onclick = () => {
 const mark = () => { const cur = document.querySelector('.page.on'); if (cur) document.querySelectorAll('#nav [data-to]').forEach(b => b.classList.toggle('cur', b.dataset.to === cur.id)); };
 document.querySelectorAll('.page').forEach(pg => new MutationObserver(mark).observe(pg, {attributeFilter: ['class']}));
 mark();
+// letters that open only on their day
+const letters = [
+  {id: 'env-ny', md: '01-01', tz: '+02:00', title: 'Happy New Year', text: 'SSBtZXQgeW91IGxhc3QgeWVhciwgYW5kIEkgd2lzaCB5b3Ugd291bGQgc3RheSB3aXRoIG1lIHRocm91Z2ggYWxsIHRoZSB5ZWFycyB0byBjb21lLiBUYWtlIGNhcmUgb2YgbXkgaGVhcnQsIGFuZCB0YWtlIGNhcmUgb2YgeW91cnNlbGYu'},
+  {id: 'env-bd', md: '05-05', tz: '+03:00', title: 'Happy birthday, Jana', text: 'T24gdGhpcyBkYXksIHRoZSBvbmUgd2hvIHdhcyBhYmxlIHRvIHRha2UgbXkgaGVhcnQgYW5kIG1ha2UgbWUgbG92ZSBoZXIgd2FzIGJvcm4uIEkgaGF2ZSBsb3ZlZCB5b3UgaW4gZXZlcnkgbW9tZW50IHRoYXQgaGFzIHBhc3NlZCwgYW5kIEkgd2lsbCBsb3ZlIHlvdSBpbiBldmVyeSBtb21lbnQgdG8gY29tZS4='}
+];
+function nextDay(l){
+  const y = new Date().getFullYear(), at = n => Date.parse(n + '-' + l.md + 'T00:00:00' + l.tz);
+  return Date.now() >= at(y) + 86400000 ? at(y + 1) : at(y);
+}
+function seals(){
+  letters.forEach(l => {
+    const e = $(l.id), left = nextDay(l) - Date.now(), days = Math.ceil(left / 86400000);
+    e.classList.toggle('open', left <= 0);
+    e.querySelector('em').textContent = left <= 0 ? 'Tap to open \u2665' : 'Sealed, opens in ' + days + (days === 1 ? ' day' : ' days');
+    e.querySelector('.seal').textContent = left <= 0 ? '\u2665' : '\uD83D\uDD12';
+  });
+}
+seals(); setInterval(seals, 1000);
+letters.forEach(l => $(l.id).onclick = () => {
+  const e = $(l.id);
+  if (nextDay(l) > Date.now()) { e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); return; }
+  $('letter').querySelector('h3').textContent = l.title;
+  $('letter').querySelector('p').textContent = atob(l.text);
+  $('letter').classList.add('on');
+});
+$('shut').onclick = () => $('letter').classList.remove('on');
 const who = ['Jojo','Jana','Janjoon','Joja'];
 for (let r = 0; r < 9; r++) {
   const row = document.createElement('div');
