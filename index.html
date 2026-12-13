@@ -118,7 +118,7 @@ button{padding:17px 48px;background:linear-gradient(180deg,#f58ab4,#cc3d75);bord
 .card li b{box-shadow:0 0 0 2px #fff,0 0 0 4px #e8b76a,inset 0 2px 8px rgba(255,255,255,.6)}
 .twinkle{position:fixed;pointer-events:none;color:#fff;text-shadow:0 0 6px #e85c97;animation:tw 3s ease-in-out infinite;will-change:opacity,transform}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
-#back{position:fixed;z-index:8;top:calc(22px + env(safe-area-inset-top));left:12px;padding:9px 22px;font-size:1.05rem;animation:none;display:none}
+#back{position:fixed;z-index:8;top:calc(12px + env(safe-area-inset-top));left:12px;padding:9px 22px;font-size:1.05rem;animation:none;display:none}
 #back.on{display:block}
 #next{display:block;margin:54px auto 10px}
 .answers{display:flex;justify-content:center;gap:18px;min-height:64px;margin-top:8px}
@@ -150,7 +150,7 @@ button:active{scale:.94}
 #gift.open em{opacity:0}#gift.open div{opacity:0;transform:scale(1.5)}
 #p1:not(.on){}
 .glass h1::after{content:"\2767";display:block;font:1.3rem serif;color:#e8b76a;-webkit-text-fill-color:#e8b76a;margin-top:-6px}
-#mode{position:fixed;z-index:31;top:calc(22px + env(safe-area-inset-top));right:12px;width:48px;height:48px;padding:0;border-radius:50%;animation:none;font-size:1.35rem}
+#mode{position:fixed;z-index:31;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;padding:0;border-radius:50%;animation:none;font-size:1.35rem}
 /* halo behind the big bow */
 .glass>.top{z-index:2}
 .glass>.halo{position:absolute;width:230px;height:230px;left:50%;top:-117px;margin-left:-115px;border-radius:50%;pointer-events:none;animation:spin 30s linear infinite!important;
@@ -354,7 +354,6 @@ h1,.card h2,.ask{animation:none!important}
 </div>
 <div id="zoom" role="dialog" aria-label="Photo"><img alt=""></div>
 <button id="mode" aria-label="Toggle dark mode">&#127769;</button>
-<div id="garland" aria-hidden="true"><i style="height:34px;animation-delay:-0.0s"></i><i style="height:56px;animation-delay:-0.8s"></i><i style="height:26px;animation-delay:-1.6s"></i><i style="height:48px;animation-delay:-2.4s"></i><i style="height:30px;animation-delay:-3.2s"></i></div>
 <main>
  <section class="page" id="p1">
   <div class="glass">
