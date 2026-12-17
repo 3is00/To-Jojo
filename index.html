@@ -348,20 +348,6 @@ button.env::after{display:none}
 #letter h3{font:400 2.6rem 'Great Vibes',cursive;color:#b72f68}
 #letter p{font-style:italic;font-size:1.45rem;line-height:1.75;margin-bottom:20px}
 #letter .sign{display:block;font:400 1.7rem 'Great Vibes',cursive;margin-bottom:20px}
-/* password lock */
-#lock{position:fixed;inset:0;z-index:60;display:flex;overflow:auto;padding:90px 18px 30px;background:radial-gradient(60% 40% at 12% 8%,#ffc2da,transparent 70%),radial-gradient(60% 45% at 92% 90%,#e9c7f2,transparent 70%),linear-gradient(170deg,#fff1f6,#fbd3e2 55%,#f5bdd3);transition:opacity .9s,transform .9s}
-#lock.gone{opacity:0;transform:scale(1.06);pointer-events:none}
-#lock .sheet{position:relative;width:100%;max-width:420px;margin:auto;padding:84px 26px 34px;text-align:center;border-radius:28px;color:#7c1f4b;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,226,238,.8));border:1px solid #fff;box-shadow:0 0 0 1px rgba(201,160,99,.6),0 30px 60px -24px rgba(124,31,75,.55)}
-#lock .lbow{position:absolute;width:180px;height:155px;top:-76px;left:50%;margin-left:-90px;filter:drop-shadow(0 10px 12px rgba(124,31,75,.3))}
-#lock .padlock{font-size:2.4rem;line-height:1}
-#lock h3{font:italic 500 clamp(1.7rem,7vw,2.1rem)/1.25 'Playfair Display',serif;color:#9a2a5c;margin:6px 0 0}
-#lock p{font-style:italic;font-size:1.3rem;line-height:1.6;margin-bottom:18px}
-#pw{width:100%;padding:14px 16px;text-align:center;letter-spacing:6px;font:700 1.4rem 'Cormorant Garamond',serif;color:#7c1f4b;border-radius:18px;border:1.5px solid #c9a063;background:#fff;outline:none}
-#pw:focus{box-shadow:0 0 0 4px rgba(214,69,127,.25)}
-#pwerr{min-height:26px;margin:8px 0 6px;color:#c0265d;font-weight:700}
-#lock.bad .sheet{animation:shake .5s}
-#lock button{animation:none}
-body.locked{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#fall,.bokeh,.petal{display:none}.ch{opacity:1!important}}
 </style>
 </head>
@@ -416,18 +402,6 @@ body.locked{overflow:hidden}
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <div id="fall" aria-hidden="true"></div>
 <button id="back">&#8592; Back</button>
-<div id="lock" role="dialog" aria-label="Locked">
- <form class="sheet" id="lockform" autocomplete="off">
-  <svg class="lbow" viewBox="0 0 200 172"><use href="#bow2"/></svg>
-  <div class="padlock">&#128274;</div>
-  <h3>Eissa is upset with you</h3>
-  <div class="pearls"></div>
-  <p>When he is pleased with you again, he will give you the password.</p>
-  <input id="pw" type="password" inputmode="numeric" maxlength="12" placeholder="Password" aria-label="Password">
-  <div id="pwerr" aria-live="polite"></div>
-  <button type="submit">Unlock</button>
- </form>
-</div>
 <div id="gift" role="button" tabindex="0" aria-label="Open your gift">
  <i></i><i></i><em class="v"></em><em class="h"></em>
  <div><svg viewBox="0 0 200 172"><use href="#bow2"/></svg><br><p>A gift for Jojo &#9825; tap to open</p></div>
@@ -798,19 +772,6 @@ letters.forEach(l => $(l.id).onclick = () => {
   $('letter').classList.add('on');
 });
 $('shut').onclick = () => $('letter').classList.remove('on');
-// password gate (a soft lock: it hides the page, it is not real security)
-const lockEl = $('lock');
-const cyrb = t => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
-  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return 4294967296 * (2097151 & b) + (a >>> 0); };
-const PW = 5091440132020113;
-function openLock(){ document.body.classList.remove('locked'); lockEl.classList.add('gone'); setTimeout(() => lockEl.remove(), 1000); }
-let wasIn = false; try { wasIn = sessionStorage.getItem('in') === '1'; } catch {}
-if (wasIn) { lockEl.remove(); } else { document.body.classList.add('locked'); setTimeout(() => $('pw').focus(), 300); }
-$('lockform').onsubmit = e => {
-  e.preventDefault();
-  if (cyrb('jojo|' + $('pw').value.trim()) === PW) { try { sessionStorage.setItem('in', '1'); } catch {} openLock(); }
-  else { $('pwerr').textContent = 'Not yet, he is still upset \u2661'; lockEl.classList.remove('bad'); void lockEl.offsetWidth; lockEl.classList.add('bad'); $('pw').select(); }
-};
 const who = ['Jojo','Jana','Janjoon','Joja'];
 for (let r = 0; r < 9; r++) {
   const row = document.createElement('div');
@@ -830,7 +791,7 @@ for (let i = 0; i < 5; i++) {
   const bow = i % 2 === 0, size = 16 + Math.random() * 26;
   const el = bow ? document.createElementNS('http://www.w3.org/2000/svg','svg') : document.createElement('span');
   if (bow) { el.innerHTML = '<use href="#bow"/>'; el.setAttribute('width', size); el.setAttribute('height', size * .75); }
-  else { el.textContent = '♥'; el.style.fontSize = size * .7 + 'px'; }
+  else { el.textContent = 'â¥'; el.style.fontSize = size * .7 + 'px'; }
   el.style.left = Math.random() * 100 + '%';
   el.style.opacity = .45 + Math.random() * .5;
   el.style.animationDuration = 8 + Math.random() * 10 + 's';
