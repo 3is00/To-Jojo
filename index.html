@@ -802,7 +802,7 @@ $('shut').onclick = () => $('letter').classList.remove('on');
 const lockEl = $('lock');
 const cyrb = t => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
   a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return 4294967296 * (2097151 & b) + (a >>> 0); };
-const PW = 7625846804367213;
+const PW = 5091440132020113;
 function openLock(){ document.body.classList.remove('locked'); lockEl.classList.add('gone'); setTimeout(() => lockEl.remove(), 1000); }
 let wasIn = false; try { wasIn = sessionStorage.getItem('in') === '1'; } catch {}
 if (wasIn) { lockEl.remove(); } else { document.body.classList.add('locked'); setTimeout(() => $('pw').focus(), 300); }
