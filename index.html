@@ -353,6 +353,23 @@ button.env::after{display:none}
 .page.on #go,.page.on #go0{animation:rise .6s .3s both,beat 1.8s .9s ease-in-out infinite!important}
 .page.on .inf{animation:rise .6s .3s both,beat 2.4s .9s ease-in-out infinite!important}
 #p2.on .msg{animation-delay:.35s!important}.page.on .ask{animation-delay:.5s!important}
+/* envelope letter, vinyl, stars */
+#env{position:relative;width:min(290px,86%);height:184px;max-height:200px;margin:20px auto 8px;cursor:pointer;perspective:800px;-webkit-tap-highlight-color:transparent;transition:max-height .5s ease,margin .5s ease,opacity .5s ease,transform .5s ease}
+#env:focus-visible{outline:3px solid #73344f;outline-offset:6px;border-radius:12px}
+#env .eb{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,#f7a9c6,#ee86ae);border:1px solid rgba(201,154,86,.8);box-shadow:0 18px 30px -14px rgba(130,40,85,.55)}
+#env .ef{position:absolute;inset:0;border-radius:12px;overflow:hidden}
+#env .ef b{position:absolute;inset:0}
+#env .ef .l{background:#ffd3e3;clip-path:polygon(0 0,52% 56%,0 100%)}
+#env .ef .r{background:#ffc6dc;clip-path:polygon(100% 0,48% 56%,100% 100%)}
+#env .ef .b{background:#ffe4ee;clip-path:polygon(0 100%,50% 46%,100% 100%)}
+#env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,#ffb3cf,#ff9fc4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;backface-visibility:hidden;transition:transform .6s ease,opacity .25s .35s}
+#env .seal{position:absolute;left:50%;top:110px;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;color:#f5dfae;font-size:1.35rem;line-height:1;background:radial-gradient(circle at 35% 30%,#e0476f,#a3153f 62%,#7a0f2e);box-shadow:0 4px 10px rgba(90,10,40,.45),inset 0 -3px 5px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.35);animation:sealglow 1.8s ease-in-out infinite;transition:opacity .3s,transform .4s}
+@keyframes sealglow{50%{box-shadow:0 4px 10px rgba(90,10,40,.45),0 0 0 7px rgba(214,69,127,.2),inset 0 -3px 5px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.35)}}
+#env.open .flap{transform:rotateX(180deg);opacity:0}
+#env.open .seal{opacity:0;transform:scale(1.5);animation:none}
+#env.gone{max-height:0;margin-top:0;margin-bottom:0;opacity:0;transform:scale(.92);pointer-events:none;overflow:hidden}
+.hint0{font-style:italic;color:var(--plum);opacity:.85;margin:6px 0 22px}
+#env.open + .hint0{display:none}
 </style>
 </head>
 <body>
