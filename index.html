@@ -344,6 +344,15 @@ button.env::after{display:none}
 #letter p{font-style:italic;font-size:1.45rem;line-height:1.75;margin-bottom:20px}
 #letter .sign{display:block;font:400 1.7rem 'Great Vibes',cursive;margin-bottom:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#fall,.bokeh,.petal{display:none}.ch{opacity:1!important}}
+/* faster transitions */
+.page.on{animation:in .6s cubic-bezier(.22,1,.36,1) backwards}
+.page.out{animation:out .4s cubic-bezier(.65,0,.35,1) forwards}
+.page.on>.glass>*:not(.corner):not(.top):not(.halo){animation-duration:.6s}
+.page.on h1{animation:rise .6s .1s both!important}
+.page.on .grid,.page.on .msg{animation-delay:.2s!important}
+.page.on #go,.page.on #go0{animation:rise .6s .3s both,beat 1.8s .9s ease-in-out infinite!important}
+.page.on .inf{animation:rise .6s .3s both,beat 2.4s .9s ease-in-out infinite!important}
+#p2.on .msg{animation-delay:.35s!important}.page.on .ask{animation-delay:.5s!important}
 </style>
 </head>
 <body>
@@ -602,13 +611,13 @@ $('go').onclick = e => {
     setTimeout(() => h.remove(), 1300);
   }
   $('p1').classList.add('out');
-  setTimeout(() => { $('p1').classList.remove('on','out'); $('p2').classList.add('on'); $('back').classList.add('on'); scrollTo(0,0); }, 1100);
+  setTimeout(() => { $('p1').classList.remove('on','out'); $('p2').classList.add('on'); $('back').classList.add('on'); scrollTo(0,0); }, 400);
 };
 function show(from, to) {
   resetNo();
   $(from).classList.add('out');
   setTimeout(() => { $(from).classList.remove('on','out'); $(to).classList.add('on'); scrollTo({top:0, behavior:'instant'});
-    $('go').disabled = false; $('back').classList.toggle('on', to !== 'p1'); }, 1100);
+    $('go').disabled = false; $('back').classList.toggle('on', to !== 'p1'); }, 400);
 }
 const no = $('no'), home = no.parentNode;
 function resetNo(){ no.classList.remove('run'); no.style.left = no.style.top = ''; home.appendChild(no); }
@@ -743,7 +752,7 @@ let moving = false;
 document.querySelectorAll('#nav [data-to]').forEach(b => b.onclick = () => {
   const cur = document.querySelector('.page.on:not(.out)'), to = b.dataset.to;
   if (moving || !cur || cur.id === to) return;
-  moving = true; setTimeout(() => moving = false, 1200);
+  moving = true; setTimeout(() => moving = false, 700);
   if (to === 'p3') { $('ask').style.display = ''; $('love').classList.remove('on'); }
   show(cur.id, to);
 });
