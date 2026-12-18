@@ -59,7 +59,7 @@ button:focus-visible{outline:3px solid #73344f;outline-offset:4px}
 @keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
 .page.on>.glass>*:not(.corner):not(.top):not(.halo){animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .page.on h1{animation-delay:.25s!important}.page.on .grid,.page.on .msg{animation-delay:.5s!important}
-.page.on #go{animation:rise .9s .8s both,beat 1.8s 1.8s ease-in-out infinite!important}
+.page.on #go,.page.on #go0{animation:rise .9s .8s both,beat 1.8s 1.8s ease-in-out infinite!important}
 .page.on .inf{animation:rise .9s .75s both,beat 2.4s 1.7s ease-in-out infinite!important}
 #p2.on .msg{animation-delay:.95s!important}.page.on .ask{animation-delay:1.3s!important}
 @keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(8px)}}
@@ -149,6 +149,9 @@ button:active{scale:.94}
 #gift.open i:first-child{transform:translateX(-105%)}#gift.open i:nth-child(2){transform:translateX(105%)}
 #gift.open em{opacity:0}#gift.open div{opacity:0;transform:scale(1.5)}
 #p1:not(.on){}
+#p0 .msg{font-size:clamp(1.1rem,4.6vw,1.4rem);line-height:1.65;margin:10px 0 16px}
+#p0 .sign0{display:block;font:400 1.9rem 'Great Vibes',cursive;color:#bd2e69;margin:6px 0 22px}
+body.dark #p0 .sign0{color:#ffc4d9}
 .glass h1::after{content:"\2767";display:block;font:1.3rem serif;color:#e8b76a;-webkit-text-fill-color:#e8b76a;margin-top:-6px}
 #mode{position:fixed;z-index:31;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;padding:0;border-radius:50%;animation:none;font-size:1.35rem}
 /* halo behind the big bow */
@@ -417,6 +420,21 @@ button.env::after{display:none}
 </nav>
 <div id="sky" aria-hidden="true"><svg class="st"><circle cx="62.0%" cy="73.7%" r="1.2"/><circle cx="93.4%" cy="73.5%" r="1.3"/><circle cx="3.8%" cy="46.6%" r="1.4"/><circle cx="64.6%" cy="89.3%" r="0.7"/><circle cx="47.0%" cy="25.2%" r="1.0"/><circle cx="57.2%" cy="2.3%" r="0.8"/><circle cx="28.4%" cy="90.8%" r="1.2"/><circle cx="16.6%" cy="79.1%" r="0.7"/><circle cx="61.5%" cy="13.4%" r="0.6"/><circle cx="86.4%" cy="21.5%" r="0.8"/><circle cx="97.3%" cy="86.5%" r="0.8"/><circle cx="95.2%" cy="53.8%" r="1.1"/><circle cx="21.1%" cy="93.2%" r="1.2"/><circle cx="95.7%" cy="88.6%" r="0.8"/><circle cx="36.4%" cy="17.3%" r="0.7"/><circle cx="7.4%" cy="30.5%" r="1.1"/><circle cx="1.3%" cy="67.4%" r="0.9"/><circle cx="31.4%" cy="81.2%" r="1.0"/><circle cx="31.9%" cy="48.2%" r="1.2"/><circle cx="6.6%" cy="96.6%" r="0.6"/><circle cx="74.5%" cy="83.8%" r="0.6"/><circle cx="78.2%" cy="36.9%" r="1.1"/><circle cx="1.9%" cy="5.6%" r="0.7"/><circle cx="94.6%" cy="20.3%" r="1.2"/><circle cx="92.1%" cy="93.3%" r="0.9"/><circle cx="35.8%" cy="52.4%" r="1.2"/><circle cx="11.6%" cy="74.3%" r="1.2"/><circle cx="85.3%" cy="4.6%" r="1.4"/><circle cx="9.9%" cy="34.4%" r="1.1"/><circle cx="91.0%" cy="34.3%" r="1.3"/><circle cx="54.4%" cy="31.6%" r="0.9"/><circle cx="18.4%" cy="8.7%" r="0.7"/><circle cx="68.5%" cy="98.7%" r="0.7"/><circle cx="5.8%" cy="97.7%" r="1.0"/><circle cx="40.8%" cy="24.3%" r="1.1"/><circle cx="82.0%" cy="45.7%" r="0.9"/><circle cx="6.5%" cy="90.8%" r="0.6"/><circle cx="49.4%" cy="83.2%" r="0.7"/><circle cx="72.7%" cy="94.1%" r="1.1"/><circle cx="78.2%" cy="11.4%" r="0.9"/><circle cx="15.6%" cy="83.8%" r="0.8"/><circle cx="45.4%" cy="98.9%" r="1.3"/><circle cx="96.6%" cy="45.4%" r="1.0"/><circle cx="72.5%" cy="47.9%" r="0.8"/><circle cx="40.6%" cy="15.4%" r="0.9"/><circle cx="97.9%" cy="95.1%" r="1.1"/><circle cx="49.9%" cy="34.2%" r="0.7"/><circle cx="27.7%" cy="77.6%" r="1.3"/><circle cx="36.4%" cy="78.0%" r="1.2"/><circle cx="69.1%" cy="66.1%" r="1.2"/><circle cx="36.6%" cy="70.0%" r="0.8"/><circle cx="48.6%" cy="76.4%" r="1.2"/><circle cx="29.8%" cy="93.7%" r="1.1"/><circle cx="57.9%" cy="2.1%" r="1.0"/><circle cx="25.6%" cy="66.8%" r="1.0"/><circle cx="81.0%" cy="64.4%" r="1.2"/><circle cx="35.1%" cy="64.1%" r="1.2"/><circle cx="82.2%" cy="35.3%" r="1.3"/><circle cx="86.3%" cy="68.5%" r="1.4"/><circle cx="94.7%" cy="51.8%" r="1.0"/></svg><svg class="st tw"><circle cx="17.3%" cy="83.0%" r="1.9"/><circle cx="47.8%" cy="68.8%" r="1.7"/><circle cx="72.6%" cy="17.8%" r="1.8"/><circle cx="57.9%" cy="66.2%" r="1.4"/><circle cx="62.1%" cy="76.9%" r="1.6"/><circle cx="71.6%" cy="3.7%" r="1.2"/><circle cx="44.2%" cy="64.7%" r="1.2"/><circle cx="68.2%" cy="62.8%" r="1.0"/><circle cx="47.2%" cy="23.2%" r="1.1"/><circle cx="14.1%" cy="32.1%" r="1.2"/><circle cx="19.9%" cy="4.5%" r="1.5"/><circle cx="38.3%" cy="61.0%" r="1.6"/><circle cx="24.3%" cy="89.5%" r="1.0"/><circle cx="40.7%" cy="28.3%" r="1.4"/><circle cx="12.3%" cy="82.5%" r="1.4"/><circle cx="4.5%" cy="61.1%" r="1.1"/><circle cx="54.4%" cy="34.3%" r="1.6"/><circle cx="94.9%" cy="81.2%" r="1.4"/><circle cx="80.7%" cy="63.9%" r="1.4"/><circle cx="14.9%" cy="59.4%" r="1.6"/><circle cx="94.8%" cy="95.9%" r="1.6"/><circle cx="35.4%" cy="88.6%" r="1.0"/></svg><svg class="moon" viewBox="0 0 60 60"><path d="M40 6A26 26 0 1 0 54 44A22 22 0 0 1 40 6Z" fill="#ffe9b8"/></svg><i></i></div>
 <main>
+ <section class="page" id="p0">
+  <div class="glass">
+   <div class="halo"></div>
+   <svg class="bow top" viewBox="0 0 200 172"><use href="#bow2"/></svg>
+   <h1>Dear Jana</h1>
+   <div class="pearls"></div>
+   <p class="msg">I know you're tired from studying, Jana, and I know how much effort you've put in. I'm proud of you, and proud of everything you've achieved.</p>
+   <p class="msg">May God grant you success. I can't wait to see you become the best of them all.</p>
+   <p class="msg">Take care of yourself, and please don't be sad, whatever the result is. I'm proud of you.</p>
+   <span class="sign0">Eissa &#9825;</span>
+   <button id="go0">Continue &#9825;</button>
+   <svg class="roses a"><use href="#roses"/></svg><svg class="roses b"><use href="#roses"/></svg>
+  <svg class="bow corner l" height="42"><use href="#bow"/></svg><svg class="bow corner r" height="42"><use href="#bow"/></svg>
+  </div>
+ </section>
  <section class="page" id="p1">
   <div class="glass">
    <div class="halo"></div>
@@ -628,11 +646,12 @@ const gift = $('gift');
 function unwrap(){
   if (gift.classList.contains('open')) return;
   gift.classList.add('open');
-  setTimeout(() => $('p1').classList.add('on'), 700);
+  setTimeout(() => $('p0').classList.add('on'), 700);
   setTimeout(() => gift.remove(), 2100);
 }
 gift.addEventListener('click', unwrap);
 gift.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') unwrap(); });
+$('go0').onclick = () => show('p0','p1');
 function setMode(dark){
   document.body.classList.toggle('dark', dark);
   $('mode').textContent = dark ? '\u2600\uFE0F' : '\uD83C\uDF19';
