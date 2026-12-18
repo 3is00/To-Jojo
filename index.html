@@ -815,6 +815,29 @@ function partyConfetti(x, y){
     setTimeout(() => h.remove(), 2500);
   }, 900);
 })();
+// the cards tilt a little when the phone tilts
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'DeviceOrientationEvent' in window) {
+  let base = null, gx = 0, gy = 0, raf = 0, started = false;
+  const apply = () => {
+    raf = 0;
+    document.querySelectorAll('.glass').forEach(g => g.style.transform = 'perspective(900px) rotateY(' + (gx * 7) + 'deg) rotateX(' + (-gy * 7) + 'deg)');
+    document.documentElement.style.setProperty('--px', gx.toFixed(3)); document.documentElement.style.setProperty('--py', gy.toFixed(3));
+  };
+  const onOri = e => {
+    if (e.gamma == null || e.beta == null) return;
+    if (!base) base = {g: e.gamma, b: e.beta};
+    const cl = v => Math.max(-1, Math.min(1, v / 18));
+    gx += (cl(e.gamma - base.g) - gx) * .15; gy += (cl(e.beta - base.b) - gy) * .15;
+    base.g += (e.gamma - base.g) * .02; base.b += (e.beta - base.b) * .02;
+    if (!raf) raf = requestAnimationFrame(apply);
+  };
+  addEventListener('click', () => {
+    if (started) return; started = true;
+    const D = window.DeviceOrientationEvent;
+    if (D && typeof D.requestPermission === 'function') D.requestPermission().then(r => { if (r === 'granted') addEventListener('deviceorientation', onOri); }).catch(() => { started = false; });
+    else addEventListener('deviceorientation', onOri);
+  }, {once: true});
+}
 // heart made of tiny lights: flies together, then beats
 document.querySelectorAll('canvas.heart').forEach(cv => {
   const ctx = cv.getContext('2d'), N = 320, dots = [];
