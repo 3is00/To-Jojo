@@ -775,6 +775,46 @@ function partyConfetti(x, y){
   };
   confettiRaf = requestAnimationFrame(tick);
 }
+(() => {
+  // the envelope and the handwritten letter
+  const NL = String.fromCharCode(10);
+  const LETTER = [
+    "I know you're tired from studying, Jana, and I know how much effort you've put in. I'm proud of you, and proud of everything you've achieved.",
+    "May God grant you success. I can't wait to see you become the best of them all.",
+    "Take care of yourself, and please don't be sad, whatever the result is. I'm proud of you."
+  ].join(NL + NL);
+  const envEl = $('env'), paper = $('paper'), hand = $('hand'), go0 = $('go0'), chars = [];
+  paper.setAttribute('aria-label', LETTER);
+  const frag = document.createDocumentFragment();
+  for (const ch of LETTER) {
+    if (ch === ' ' || ch === NL) { frag.appendChild(document.createTextNode(ch)); continue; }
+    const s = document.createElement('span'); s.className = 'c'; s.textContent = ch; frag.appendChild(s); chars.push(s);
+  }
+  hand.appendChild(frag);
+  let typed = false, skip = false;
+  const finish = () => { if (typed) return; typed = true; chars.forEach(c => c.classList.add('on')); paper.classList.add('done'); go0.classList.add('show'); };
+  const typeLetter = () => { let i = 0; (function step(){ if (skip || i >= chars.length) return finish(); const c = chars[i++]; c.classList.add('on'); const t = c.textContent; setTimeout(step, t === '.' ? 320 : t === ',' ? 160 : 32); })(); };
+  const openEnv = () => {
+    if (envEl.classList.contains('open')) return;
+    envEl.classList.add('open');
+    setTimeout(() => envEl.classList.add('gone'), 750);
+    setTimeout(() => { paper.classList.add('show'); typeLetter(); }, 1100);
+  };
+  envEl.addEventListener('click', openEnv);
+  envEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
+  paper.addEventListener('click', () => { skip = true; });
+  go0.addEventListener('click', () => { const r = go0.getBoundingClientRect(); partyConfetti(r.left + r.width / 2, r.top + r.height / 2); });
+  // little hearts float up from the record while the song plays
+  setInterval(() => {
+    if (document.hidden || !playing()) return;
+    const r = $('music').getBoundingClientRect(), h = document.createElement('span');
+    h.className = 'mh'; h.textContent = '♥';
+    h.style.left = (r.left + r.width / 2 + (Math.random() - .5) * 14) + 'px'; h.style.top = (r.top + 2) + 'px'; h.style.fontSize = (10 + Math.random() * 8) + 'px';
+    document.body.appendChild(h);
+    requestAnimationFrame(() => requestAnimationFrame(() => { h.style.transform = 'translate(' + ((Math.random() - .5) * 50) + 'px,-' + (90 + Math.random() * 50) + 'px)'; h.style.opacity = 0; }));
+    setTimeout(() => h.remove(), 2500);
+  }, 900);
+})();
 // heart made of tiny lights: flies together, then beats
 document.querySelectorAll('canvas.heart').forEach(cv => {
   const ctx = cv.getContext('2d'), N = 320, dots = [];
